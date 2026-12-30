@@ -1,0 +1,130 @@
+/* Elowen Chang, personal website
+   The desktop layout is a 1200-unit-wide canvas. In the HTML each item has
+   --x (left), --y (top) and --w (width) in those units; each section has --h
+   (height). Change those numbers to move things. Phones ignore them and
+   stack everything in reading order (see the bottom of this file). */
+
+:root {
+  --u: calc(min(100vw, 1200px) / 1200); /* one canvas unit */
+  --text: #dadada;
+  --orange: #ff5100;
+  --card: rgba(129, 122, 122, .28);
+  --serif: Georgia, serif;
+  --mono: "Courier New", Courier, monospace;
+  --sans: "Noto Sans", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #000; color: var(--text); font-family: var(--sans); overflow-x: clip; }
+body.light { background: #fff; color: #131212; }
+img { display: block; width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+h1, h2, h3 { font-weight: 400; }
+ul { list-style: none; }
+
+/* ---------- Canvas ---------- */
+.stage {
+  position: relative;
+  width: calc(var(--u) * 1200);
+  height: calc(var(--u) * var(--h));
+  margin: 0 auto;
+  isolation: isolate;
+  pointer-events: none; /* neighbouring sections may overlap */
+}
+.stage > * {
+  position: absolute;
+  left: calc(var(--u) * var(--x));
+  top: calc(var(--u) * var(--y));
+  width: calc(var(--u) * var(--w));
+  pointer-events: auto;
+}
+
+/* ---------- Text ---------- */
+h1 { font: 400 calc(var(--u) * 83) / .88 var(--serif); text-transform: uppercase; }
+.tagline { font: italic 400 calc(var(--u) * 32) / calc(var(--u) * 65) var(--serif); color: rgba(218, 218, 218, .5); }
+main.stage .tagline { line-height: calc(var(--u) * 43); }
+.heading { font: 400 calc(var(--u) * 43) / calc(var(--u) * 36) var(--serif); text-align: center; white-space: nowrap; }
+.work-title { font: 400 calc(var(--u) * 36) / calc(var(--u) * 50) var(--mono); white-space: nowrap; }
+.page-title { font: 400 calc(var(--u) * 50) / 1.5 var(--mono); text-align: center; text-transform: none; }
+.tags { font-size: calc(var(--u) * 20); line-height: calc(var(--u) * 31); text-transform: uppercase; }
+.caption { font-size: calc(var(--u) * 18); line-height: calc(var(--u) * 30); white-space: nowrap; }
+.right { text-align: right; }
+.center { text-align: center; }
+.work-title a:hover, .caption:hover, .back-nav a:hover { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+
+/* ---------- Images ---------- */
+.photo { display: block; }
+.photo img { opacity: .8; border-radius: 2px; transition: opacity .4s; }
+.photo.bright img, a.photo:hover img, a.photo:focus-visible img { opacity: 1; }
+.back { z-index: -1; }
+.over { pointer-events: none !important; }
+.strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 8); }
+.strip img { aspect-ratio: 373 / 254; object-fit: cover; border-radius: 2px; }
+.strip.wide { gap: calc(var(--u) * 20); }
+.strip.wide img { opacity: .9; transition: opacity .4s; }
+.strip.wide img:hover { opacity: 1; }
+
+/* ---------- Social icons ---------- */
+.social { display: flex; align-items: center; gap: calc(var(--u) * 32); }
+.social.center { justify-content: center; }
+.social img { width: auto; height: calc(var(--u) * 31); transition: opacity .2s; }
+.social a:hover img { opacity: .6; }
+
+/* ---------- About cards ---------- */
+.card { height: calc(var(--u) * 384); background: var(--card); }
+.resume { padding: calc(var(--u) * 39) calc(var(--u) * 12) 0; }
+.resume h3 { font: 400 calc(var(--u) * 30) / calc(var(--u) * 32) var(--mono); margin-bottom: calc(var(--u) * 12); }
+.resume ul { font: 400 calc(var(--u) * 18) / calc(var(--u) * 32) Roboto, sans-serif; margin-bottom: calc(var(--u) * 21); }
+.resume li { padding-left: .75em; text-indent: -.75em; white-space: nowrap; }
+.resume li::before { content: ""; display: inline-block; border: .24em solid transparent; border-left: .32em solid; border-right: 0; margin-right: .43em; vertical-align: .08em; }
+.quote { padding: calc(var(--u) * 79) calc(var(--u) * 12) 0 calc(var(--u) * 18); font: 400 calc(var(--u) * 22) / calc(var(--u) * 28) "Times New Roman", Times, serif; }
+.quote p { margin-bottom: calc(var(--u) * 28); }
+.quote p:first-child { text-indent: -.3em; }
+
+/* ---------- Audio card ---------- */
+.player { height: calc(var(--u) * 200); padding: calc(var(--u) * 18) calc(var(--u) * 32); background: var(--card); }
+.track { display: flex; align-items: center; gap: calc(var(--u) * 14); height: calc(var(--u) * 62); }
+.track + .track { margin-top: calc(var(--u) * 34); }
+.track-name { color: var(--orange); font-size: calc(var(--u) * 20); line-height: calc(var(--u) * 30); }
+.track-name:hover { opacity: .7; }
+.track img { height: calc(var(--u) * 30); width: auto; max-width: calc(var(--u) * 230); object-fit: contain; object-position: left; }
+.play { flex: none; display: grid; place-items: center; width: calc(var(--u) * 50); aspect-ratio: 1; border-radius: 50%; background: var(--orange); transition: transform .2s; }
+.play:hover { transform: scale(1.08); }
+.play::before { content: ""; border: calc(var(--u) * 9) solid transparent; border-left: calc(var(--u) * 15) solid #fff; border-right: 0; margin-left: calc(var(--u) * 4); }
+
+/* ---------- Work pages ---------- */
+.back-nav { width: calc(var(--u) * 1200); margin: 0 auto; padding: 24px calc(var(--u) * 40); font: 16px/24px var(--mono); }
+.sound { height: calc(var(--u) * 128); min-height: 120px; border: 0; }
+.sr-only { position: absolute !important; width: 1px !important; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Fade in on scroll (added by script.js) ---------- */
+.js .reveal { opacity: 0; transition: opacity 1s ease-out; }
+.js .reveal.seen { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transition: none; } }
+
+/* ---------- Phones ---------- */
+@media (max-width: 767px) {
+  :root { --u: 1px; }
+  .stage { width: auto; height: auto; padding: 0 24px; margin-bottom: 72px; display: flex; flex-direction: column; gap: 20px; }
+  .stage > * { position: static; width: 100%; }
+  header.stage { padding-top: 64px; gap: 32px; }
+  h1 { font-size: 60px; line-height: 1.05; }
+  .tagline, main.stage .tagline { font-size: 24px; line-height: 1.5; }
+  .heading { font-size: 38px; line-height: 1.2; }
+  #works { margin-bottom: 40px; }
+  .work-title { font-size: 26px; line-height: 1.3; white-space: normal; }
+  .page-title { font-size: 34px; }
+  .tags { font-size: 16px; line-height: 1.6; }
+  .right, .work-title.center { text-align: left; }
+  .strip.wide { grid-template-columns: 1fr; }
+  .card, .player { height: auto; padding: 24px 20px; }
+  .resume ul { font-size: 16px; line-height: 1.45; }
+  .resume li { margin-bottom: 8px; white-space: normal; }
+  .resume ul:last-child, .quote p:last-child { margin-bottom: 0; }
+  .quote { font-size: 20px; padding-left: 26px; }
+  .social { gap: 28px; }
+  .portrait { max-width: 240px; margin: 24px auto 0; }
+  .back-nav { width: auto; padding: 24px; }
+  .sr-only { position: absolute !important; }
+}
