@@ -84,6 +84,7 @@ main.stage .tagline { line-height: calc(var(--u) * 43); }
 
 /* ---------- Audio card ---------- */
 .player { height: calc(var(--u) * 200); padding: calc(var(--u) * 18) calc(var(--u) * 32); background: var(--card); }
+.player.single { height: auto; }
 .track { display: flex; align-items: center; gap: calc(var(--u) * 14); height: calc(var(--u) * 62); }
 .track + .track { margin-top: calc(var(--u) * 34); }
 .track-name { color: var(--orange); font-size: calc(var(--u) * 20); line-height: calc(var(--u) * 30); }
@@ -96,6 +97,7 @@ main.stage .tagline { line-height: calc(var(--u) * 43); }
 /* ---------- Work pages ---------- */
 .back-nav { width: calc(var(--u) * 1200); margin: 0 auto; padding: 24px calc(var(--u) * 40); font: 16px/24px var(--mono); }
 .sound { height: calc(var(--u) * 128); min-height: 120px; border: 0; }
+.video { aspect-ratio: 16 / 9; border: 0; }
 .sr-only { position: absolute !important; width: 1px !important; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- Fade in on scroll (added by script.js) ---------- */
