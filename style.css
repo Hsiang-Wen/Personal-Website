@@ -16,7 +16,6 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: #000; color: var(--text); font-family: var(--sans); overflow-x: clip; }
-body.light { background: #fff; color: #131212; }
 img { display: block; width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 a:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
@@ -95,6 +94,21 @@ main.stage .tagline { line-height: calc(var(--u) * 43); }
 .play::before { content: ""; border: calc(var(--u) * 9) solid transparent; border-left: calc(var(--u) * 15) solid #fff; border-right: 0; margin-left: calc(var(--u) * 4); }
 
 /* ---------- Work pages ---------- */
+.details { width: min(1000px, 100% - 48px); margin: 72px auto 120px; font-size: 17px; line-height: 1.7; }
+.details h2 { font: 400 26px/1.3 var(--mono); margin-bottom: 20px; }
+.about-work { display: grid; grid-template-columns: 2fr 3fr; gap: 64px; margin-bottom: 72px; }
+.about-work p + p { margin-top: 1em; }
+.meta { color: #a3a3a3; }
+.details dl { margin-top: 24px; }
+.details dl div + div { margin-top: 14px; }
+.details dt { color: #a3a3a3; font-size: 14px; }
+.figures { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.figures .wide { grid-column: 1 / -1; }
+.figures img { border-radius: 2px; }
+.figures figcaption { margin-top: 12px; color: #a3a3a3; font-size: 15px; line-height: 1.6; }
+.line-art, .sound { filter: invert(1) hue-rotate(180deg); } /* light diagrams and players shown dark */
+.blurb { font-size: 17px; line-height: 1.7; }
+.blurb p + p { margin-top: .8em; }
 .back-nav { width: calc(var(--u) * 1200); margin: 0 auto; padding: 24px calc(var(--u) * 40); font: 16px/24px var(--mono); }
 .sound { height: calc(var(--u) * 128); min-height: 120px; border: 0; }
 .video { aspect-ratio: 16 / 9; border: 0; }
@@ -128,5 +142,7 @@ main.stage .tagline { line-height: calc(var(--u) * 43); }
   .social { gap: 28px; }
   .portrait { max-width: 240px; margin: 24px auto 0; }
   .back-nav { width: auto; padding: 24px; }
+  .details { margin-top: 0; font-size: 16px; }
+  .about-work, .figures { grid-template-columns: 1fr; gap: 40px; }
   .sr-only { position: absolute !important; }
 }
